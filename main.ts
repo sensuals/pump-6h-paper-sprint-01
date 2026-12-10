@@ -37,7 +37,7 @@ const P = {
   eMaxAge: 500,
   eWindow: 20,
   eFlowSol: 0.8,
-  eBuyers: 6,
+  eBuyers: 7,
   eRqGrowthSol: 0.75,
   eWindowUpMin: 0.03,
   eWindowUpMax: 0.7,
@@ -46,7 +46,7 @@ const P = {
   eRunupMax: 2.0,
   eRqMinSol: 1.5,
   eRqMaxSol: 30,
-  eDevShareMax: 0.08,
+  eDevShareMax: 0.05,
   eStrongFlowSol: 2.5,
   eStrongBuyers: 8,
   // Tier A: confirmed surge.
@@ -88,7 +88,7 @@ const P = {
   fastFailFrac: 0.08,
   eMaxCommitted: 5,
   // Sizing.
-  stakeE: 0.06,
+  stakeE: 0.05,
   stakeEStrong: 0.12,
   stakeA: 0.08,
   stakeAStrong: 0.25,
@@ -135,8 +135,8 @@ const P = {
   probeTpFrac: 0.06,
   probeSlFrac: 0.06,
   probeMaxHold: 200,
-  halveAtRealizedSol: -1.0,
-  stopAtRealizedSol: -2.5,
+  halveAtRealizedSol: -0.6,
+  stopAtRealizedSol: -1.5,
   buySlippageBps: 1500,
   sellSlippageBps: 10000,
 };
