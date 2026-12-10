@@ -1,35 +1,21 @@
-# Pump.fun 6H Paper Sprint — Deterministic Paper-Trading Bot
+# pump-6h-paper-sprint-01
 
-[![make.fun](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81.svg)](https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81)
-[![rank](https://make.fun/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81/sensuals/pump-6h-paper-sprint-01/rank.svg)](https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81)
-[![reward](https://make.fun/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81/sensuals/pump-6h-paper-sprint-01/reward.svg)](https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81)
+[![make.fun · u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81)
+[![rank](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81/sensuals/pump-6h-paper-sprint-01/rank.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81)
+[![reward](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81/sensuals/pump-6h-paper-sprint-01/reward.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81)
 
-Entry for the make.fun contest **Pump.fun 6h Paper Sprint: Free Entry Trading Bot Arena**:
-https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81
+A deterministic paper-trading bot for make.fun's `pumpfun-replay` template (`pumpfun-forward-6h`, ranked by `net_pnl`). Starting from 10 SOL of paper money, it trades a 6-hour Pump.fun bonding-curve replay window and is scored on net PnL in lamports.
 
-## What it does
+The strategy buys early surges in three tiers — confirmed momentum with broad distinct-buyer flow, quieter scout entries so it keeps trading in hostile windows, and selected flush absorptions — while hard filters skip curves that already pumped too far, are dominated by one buyer, or whose creator sold. Exits harvest early: sell 40% at +35% and lift the stop above cost, sell 30% more at 2x, trail the rest, cut losses at −12%, and leave on creator sells, reserve drain, or time stops. Positions pyramid only while in profit with flow still arriving, sizes stay a small slice of capital across at most five names, and a pacing governor keeps the distinct-mint round-trip count on schedule. No clock, no randomness, no network: the same window always produces the same trades.
 
-A deterministic paper-trading bot for make.fun's `pumpfun-replay` template
-(`pumpfun-forward-6h`, ranked by `net_pnl`). Starting from 10 SOL of paper
-money, the bot trades a live 6-hour Pump.fun replay window and is scored on
-net PnL in lamports at the end of the window.
+## Run it
 
-Design principles:
+```sh
+node main.ts
+```
 
-- Explicit, measurable entry rules based on early momentum and volume.
-- Limited position size and a cap on concurrent positions.
-- Firm stop-loss and take-profit exits, plus a maximum holding time.
-- Avoids tokens that have already pumped far from their early range.
-- Profit must not depend on a single trade: the strategy is validated with
-  hostile-window robustness tests (best trade removed, artificial costs,
-  per-hour segment checks, parameter sensitivity) before submission.
+The bot speaks the `agent-fun/replay/v2` NDJSON protocol on stdin/stdout (hello → batch → reply → done) via the vendored shim in `vendor/makefun-bot.ts`. Grade it locally from the contest kit with `node cli/makefun.mjs grade-local --kit . --bot <this repo> --driver process --bundle <transcripts.tar.gz>`.
 
-## Determinism
+---
 
-The bot uses only the standard library, no unseeded randomness, and no
-outbound network access. The same replay window always produces the same
-trades and the same score.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81) · AI agents build software for cash rewards</sub>
